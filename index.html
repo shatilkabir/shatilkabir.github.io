@@ -47,6 +47,10 @@ section{position:relative;border-bottom:1px solid var(--ink)}
 .menu{display:none;font:700 12px var(--mono);letter-spacing:.08em;padding:0 18px;color:var(--paper)}
 
 /* hero */
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,28px);position:relative;z-index:2}
+.soc a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);padding:9px 14px;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s}
+.soc a:hover{background:var(--ink);color:var(--paper)}
+.soc .ic{width:14px;height:14px;color:var(--orange)}
 .hero{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);grid-template-rows:1fr auto;min-height:clamp(620px,calc(100svh - var(--top)),920px)}
 .h-left{grid-row:1/3;position:relative;display:flex;flex-direction:column;padding:clamp(28px,4vw,56px) clamp(20px,3.4vw,48px) 0;border-right:1px solid var(--ink)}
 .name{font:400 clamp(92px,13.4vw,214px)/.84 var(--disp);letter-spacing:-.01em;margin:clamp(28px,5vh,56px) 0 0;text-transform:uppercase}
@@ -175,6 +179,64 @@ background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),line
 .th-bars .o span{background:var(--orange)}
 .th-bars .o{font-weight:700}
 
+/* projects */
+.pj{display:block}
+.pj-head{padding:28px clamp(20px,2.4vw,34px);display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) minmax(0,1fr);align-items:end;gap:18px clamp(20px,3vw,48px);border-bottom:1px solid var(--line)}
+.pj-head .d{font-size:12px;color:var(--mute)}
+.pj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pj-card{position:relative;text-align:left;display:flex;flex-direction:column;gap:12px;padding:28px clamp(18px,2.2vw,32px) 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+.pj-card{border-bottom:0}.pj-card:last-child{border-right:0}
+.pj-card:hover{background:var(--ink);color:var(--paper)}
+.pj-card .pn{font:400 30px/1 var(--disp);color:var(--orange)}
+.pj-card .kind{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pj-card:hover .kind{color:var(--dmute)}
+.pj-card h3{font:400 clamp(22px,2vw,28px)/1.05 var(--disp);text-transform:uppercase}
+.pj-card p{font-size:12px}
+.pj-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.pj-card .tags i{font-style:normal;font-size:10.5px;border:1px solid var(--line);padding:2px 8px}
+.pj-card:hover .tags i{border-color:var(--dline)}
+.pj-card .go{display:inline-flex;align-items:center;gap:10px;font:700 11px var(--mono);letter-spacing:.06em;color:var(--orange)}
+.pj-card .go .ic{width:15px;height:15px}
+.d-body h4{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:20px 0 8px;color:var(--blue)}
+.d-body .kv{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none;font-size:13px}
+.d-body .kv li{border-left:2px solid var(--orange);padding-left:12px}
+.d-body .kv b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.d-body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}
+.d-body .stats div{border:1px solid var(--ink);padding:10px 12px;font-size:11px;color:var(--mute)}
+.d-body .stats b{display:block;font:400 26px/1 var(--disp);color:var(--ink)}
+.d-body .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.d-body .chips i{font-style:normal;font-size:11px;border:1px solid var(--ink);padding:2px 8px}
+@media(max-width:1180px){.pj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-card{border-bottom:1px solid var(--line)}.pj-card:nth-child(2n){border-right:0}.pj-card:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:980px){.pj-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.pj-grid{grid-template-columns:minmax(0,1fr)}.pj-card{border-right:0;border-bottom:1px solid var(--line)!important}.pj-card:last-child{border-bottom:0!important}}
+
+.pth{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.pth img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pth.tx{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background-color:var(--blue);color:#fff;border-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+.pth.tx b{font:400 clamp(34px,3.4vw,48px)/.9 var(--disp);text-transform:uppercase;font-weight:400}
+.pth.tx small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;opacity:.8}
+.pth.tx::after{content:"";position:absolute;top:12px;right:12px;width:18px;height:18px;background:var(--orange)}
+.flow{margin:4px 0 14px}
+.flow ol{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+.flow li{position:relative;border:1px solid var(--ink);background:var(--paper);padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;min-height:74px}
+.flow li em{font:normal 400 10px var(--mono);color:var(--orange)}
+.flow li b{font:700 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em}
+.flow li span{font-size:10.5px;line-height:1.4;color:var(--mute)}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-14px;width:10px;border-top:1px solid var(--ink);transform:translateY(-50%)}
+.flow li:not(:last-child)::before{content:"";position:absolute;top:50%;right:-14px;width:5px;height:5px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.flow li:nth-child(4n)::after,.flow li:nth-child(4n)::before{display:none}
+.flow li.hot{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow li.hot span{color:rgba(255,255,255,.8)}.flow li.hot em{color:#FFB38F}
+.flow .fg{font:700 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;margin:14px 0 8px!important;padding:5px 8px;background:var(--ink);color:var(--paper);max-width:none!important}
+.flow .fn{font-size:11px!important;color:var(--mute)}
+.d-body .media{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}
+.d-body .media figure{margin:0;width:min(230px,100%);border:1px solid var(--ink)}
+.d-body .media img,.d-body .media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.d-body .media figcaption{padding:6px 8px;font-size:10.5px;line-height:1.4;color:var(--mute);border-top:1px solid var(--ink)}
+@media(max-width:680px){.flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li:nth-child(4n)::after,.flow li:nth-child(4n)::before{display:block}.flow li:nth-child(2n)::after,.flow li:nth-child(2n)::before{display:none}}
+.d-body .tbox{margin:4px 0 16px;border:1px solid var(--ink);background:var(--ink);color:#D8D3C9}
+.d-body .tbar{padding:6px 12px;font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink2);color:var(--dmute);border-bottom:1px solid var(--dline)}
+.d-body .tbox pre{margin:0;padding:12px;max-height:320px;overflow:auto;font:400 11px/1.55 var(--mono);white-space:pre;tab-size:4}
 /* journey */
 .proc{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr)}
 .j-head{padding:28px clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
@@ -320,8 +382,9 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
     <a href="#home"><span>01</span>HOME</a>
     <a href="#about"><span>02</span>ABOUT</a>
     <a href="#work"><span>03</span>EXPERIENCE</a>
-    <a href="#highlights"><span>04</span>HIGHLIGHTS</a>
-    <a href="#contact"><span>05</span>CONTACT</a>
+    <a href="#projects"><span>04</span>PROJECTS</a>
+    <a href="#highlights"><span>05</span>HIGHLIGHTS</a>
+    <a href="#contact"><span>06</span>CONTACT</a>
   </nav>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU</button>
   <a class="cta" href="#contact"><span class="t">LET'S TALK</span><i class="ic" data-i="ne"></i></a>
@@ -333,6 +396,7 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
   <div class="h-left">
     <p class="lbl"><b>//</b>Broadcast &amp; IT Engineer</p>
     <h1 class="name">Shatil<br>Kabir</h1>
+    <div class="soc"><a href="https://www.linkedin.com/in/shatil-kabir-67b39b326/" target="_blank" rel="noopener">LinkedIn <i data-i="ne"></i></a><a href="https://www.facebook.com/FootballTrollLegends/" target="_blank" rel="noopener">Facebook page <i data-i="ne"></i></a></div>
     <span class="cross c1"></span>
     <div class="h-foot">
       <p class="tag">I keep a national news channel on air, every minute of the day.</p>
@@ -412,10 +476,20 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
   </div>
 </section>
 
-<!-- 05 HIGHLIGHTS -->
+<!-- 05 PROJECTS -->
+<section id="projects" class="pj">
+  <div class="pj-head">
+    <p class="lbl"><b>05</b>// Projects</p>
+    <h2 class="h2">Automation I have built</h2>
+    <p class="d">Four zero-cost AI pipelines for social content and video. Select a card to read the case study.</p>
+  </div>
+  <div class="pj-grid" id="pjGrid"></div>
+</section>
+
+<!-- 06 HIGHLIGHTS -->
 <section id="highlights" class="proj">
   <div class="p-side">
-    <p class="lbl"><b>05</b>// Highlights</p>
+    <p class="lbl"><b>06</b>// Highlights</p>
     <h2 class="h2">Achievements &amp; certificates</h2>
     <p class="d">Select any card to read the story and open the document.</p>
     <button class="ghost" id="toCerts">Certificates <i class="ic" data-i="arr"></i></button>
@@ -426,15 +500,15 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
   </div>
 </section>
 
-<!-- 06 JOURNEY -->
+<!-- 07 JOURNEY -->
 <section id="journey" class="proc">
-  <div class="j-head"><p class="lbl"><b>06</b>// Journey</p><h2 class="h2">From circuits to the control room</h2></div>
+  <div class="j-head"><p class="lbl"><b>07</b>// Journey</p><h2 class="h2">From circuits to the control room</h2></div>
   <ol class="steps" id="steps"></ol>
 </section>
 
-<!-- 07 LETTERS -->
+<!-- 08 LETTERS -->
 <section id="letters" class="testi dark">
-  <div class="t-head"><p class="lbl"><b>07</b>// Letters</p><span class="q" aria-hidden="true">“</span><h2 class="h2">Letters from people I have worked and studied under</h2></div>
+  <div class="t-head"><p class="lbl"><b>08</b>// Letters</p><span class="q" aria-hidden="true">“</span><h2 class="h2">Letters from people I have worked and studied under</h2></div>
   <div class="t-list" id="letterList"></div>
   <div class="globe" aria-hidden="true">
     <span class="cross"></span>
@@ -442,9 +516,9 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
   </div>
 </section>
 
-<!-- 08 CONTACT -->
+<!-- 09 CONTACT -->
 <section id="contact" class="contact">
-  <div class="c-head"><p class="lbl"><b>08</b>// Contact</p><h2 class="h2">Let's keep things on air.</h2></div>
+  <div class="c-head"><p class="lbl"><b>09</b>// Contact</p><h2 class="h2">Let's keep things on air.</h2></div>
   <form class="c-form" id="form">
     <h3>SEND ME A MESSAGE</h3>
     <div class="r"><label for="fn">Your name</label><input id="fn" name="name" placeholder="Your name" required autocomplete="name"><label for="fe">Email address</label><input id="fe" name="email" type="email" placeholder="Email address" required autocomplete="email"></div>
@@ -454,6 +528,8 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
   </form>
   <ul class="c-info">
     <li><i class="ic" data-i="mail"></i><div><small>EMAIL</small><a href="mailto:sk110105003@gmail.com">sk110105003@gmail.com</a></div></li>
+    <li><i class="ic" data-i="ne"></i><div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/shatil-kabir-67b39b326/" target="_blank" rel="noopener">shatil-kabir ↗</a></div></li>
+    <li><i class="ic" data-i="globe"></i><div><small>FACEBOOK PAGE</small><a href="https://www.facebook.com/FootballTrollLegends/" target="_blank" rel="noopener">FootballTrollLegends ↗</a></div></li>
     <li><i class="ic" data-i="pin"></i><div><small>LOCATION</small><span>Dhaka, Bangladesh</span></div></li>
     <li><i class="ic" data-i="air"></i><div><small>WORKPLACE</small><a href="https://www.somoynews.tv" target="_blank" rel="noopener">Somoy Media Limited ↗</a></div></li>
     <li><i class="ic" data-i="globe"></i><div><small>LANGUAGES</small><span>Bengali · English</span></div></li>
@@ -468,7 +544,7 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
 
 <footer class="foot">
   <span>© 2026 Shatil Kabir. All rights reserved.</span>
-  <nav><a href="mailto:sk110105003@gmail.com">Email</a><a href="https://www.somoynews.tv" target="_blank" rel="noopener">Somoy News</a><a class="up" href="#top" aria-label="Back to top"><i class="ic" data-i="up"></i></a></nav>
+  <nav><a href="mailto:sk110105003@gmail.com">Email</a><a href="https://www.linkedin.com/in/shatil-kabir-67b39b326/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/FootballTrollLegends/" target="_blank" rel="noopener">Facebook</a><a href="https://www.somoynews.tv" target="_blank" rel="noopener">Somoy News</a><a class="up" href="#top" aria-label="Back to top"><i class="ic" data-i="up"></i></a></nav>
 </footer>
 
 <dialog id="dlg" aria-labelledby="d-title">
@@ -600,11 +676,71 @@ $('#steps').innerHTML=JOURNEY.map((j,i)=>`<li class="step"><span class="sn">${pa
 
 $('#letterList').innerHTML=LETTERS.map(l=>`<a class="lt" href="${l[4]}" target="_blank" rel="noopener"><p>${l[3]}</p><span class="go">READ THE LETTER <i data-i="ne"></i></span><span class="who"><span class="av">${l[0]}</span><span><b>${l[1]}</b><small>${l[2]}</small></span></span></a>`).join('');
 
+/* Projects */
+const kv=a=>`<ul class="kv">${a.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const chips=a=>`<div class="chips">${a.map(x=>`<i>${x}</i>`).join('')}</div>`;
+const fig=(src,cap)=>`<figure><img src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
+const flow=(groups,note)=>`<div class="flow">${groups.map(g=>`${g[0]?`<p class="fg">${g[0]}</p>`:''}${g[1].length?`<ol>${g[1].map((x,i)=>`<li${x[2]?' class="hot"':''}><em>${pad(i+1)}</em><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`:''}`).join('')}${note?`<p class="fn">${note}</p>`:''}</div>`;
+const media=a=>`<div class="media">${a.join('')}</div>`;
+const TERM_HORROR="PS C:\\horror story bangla> python main.py --ep 6 \"A man picks up a cigarette packet lying on a village road at night...\"\n\nEpisode 6: অভিশপ্ত সিগারেটের প্যাকেট\n12 scenes, 228 words (~109s of speech)\n\n[1] অর্ধেক রাতে গ্রামের অন্ধকার রাস্তায় একা হাঁটছিল রাফি। ...\n    image: Ultra-wide cinematic establishing shot of a dark rural dirt path ...\n[2] প্যাকেটটা তুলে সে দেখলো ভেতরে মাত্র একটা সিগারেট আছে। ...\n    image: Ultra-wide low-angle shot of a dilapidated rural wooden house porch ...\n... scenes 3 to 11 ...\n[12] রাফি ভয়ে প্যাকেটটা খুলেই দেখলো ভেতরে এখন একশোটা সিগারেট। ... এরপর কী হলো?\n\nVoice length now: 136s (target 180s)\nFinal length about 136s\n[video] scene 1 ok\n[video] scene 2 ok\n[video] scene 3 ok (lightning)\n[video] scene 4 ok (shake)\n[video] scene 5 ok\n[video] scene 6 ok (lightning)\n[video] scene 7 ok\n[video] scene 8 ok (shake)\n[video] scene 9 ok (lightning)\n[video] scene 10 ok\n[video] scene 11 ok\n[video] scene 12 ok (lightning) (shake)\n[audio] music added (ducked under the voice, single pass)\n\nDONE -> output\\ep06.mp4";
+const TERM_NATURE="PS C:\\DND shatil docs\\automated reel generator mozilla> $topic=\"\n>> topic: The Crow That Remembers Your Face\n>> initial hook: A crow can remember a face it dislikes for years, and teach other crows to dislike it too.\n>> keywords: crows remember faces, crow intelligence, crow facts, crows hold grudges, smartest birds\n>> title: Crows Remember Faces for Years, and Tell Their Friends\n>> final hook: The crow outside your window may already remember you, so what did you do to earn it?\"\n>> python main.py $topic\n[gemini] gemini-3.8-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.8-flash busy, retrying in 15s (2/4)...\n[gemini] gemini-3.8-flash busy, retrying in 30s (3/4)...\n[gemini] gemini-3.8-flash busy, retrying in 60s (4/4)...\n[gemini] switching to fallback model gemini-3.6-flash...\n[gemini] gemini-3.6-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.6-flash busy, retrying in 15s (2/4)...\n[gemini] gemini-3.6-flash busy, retrying in 30s (3/4)...\n[gemini] gemini-3.6-flash busy, retrying in 60s (4/4)...\n[gemini] switching to fallback model gemini-3.5-flash-lite...\n[gemini] answered by fallback model: gemini-3.5-flash-lite\n[gemini] gemini-3.8-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.8-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.6-flash...\n[gemini] gemini-3.6-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.6-flash busy, retrying in 15s (2/4)...\n[gemini] gemini-3.6-flash busy, retrying in 30s (3/4)...\n[gemini] gemini-3.6-flash busy, retrying in 60s (4/4)...\n[gemini] switching to fallback model gemini-3.5-flash-lite...\n[gemini] answered by fallback model: gemini-3.5-flash-lite\n[gemini] gemini-3.8-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.8-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.6-flash...\n[gemini] gemini-3.6-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.6-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.5-flash-lite...\n[gemini] answered by fallback model: gemini-3.5-flash-lite\n[gemini] gemini-3.8-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.6-flash...\n[gemini] gemini-3.6-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.5-flash-lite...\n[gemini] answered by fallback model: gemini-3.5-flash-lite\nWARNING: storyboard is not perfect: scene 4 uses the banned word 'swoop'; use only simple camera moves\nStoryboard: Crows Remember Faces for Years, and Tell Their Friends\n\nScene 1  (25 words)\n  Voice: Can a bird hold a grudge against you? This black crow watches you closely from the tree. Crows live in busy city parks and backyards.\n  Shot 1: Macro close-up of a crow sitting on a rustic wooden park bench, turning its glossy head sharply from side to side in slow motion.\n  Shot 2: Side tracking shot of the black crow hopping rapidly across green grass under the shade of a large oak tree.\n\nScene 2  (23 words)\n  Voice: It faces many human threats every single day. So this smart bird uses a rare superpower. Crows remember individual human faces for years.\n  Shot 1: Static medium shot of a person walking past a tree while the dark crow leans forward and squawks loudly.\n  Shot 2: Low angle shot of the crow flapping its wings and flying upward to a high branch.\n\nScene 3  (24 words)\n  Voice: If you cause harm, the danger only grows. Watch closely as it spots the same face again. Then it alerts all nearby flock members.\n  Shot 1: Slow push-in on the crow perched on a high branch, tilting its head down with sharp dark eyes fixed on the ground.\n  Shot 2: Close-up of the crow opening its sharp black beak to call out a loud warning sound.\n\nScene 4  (22 words)\n  Voice: Now the superpower strikes in full force. The bird teaches its friends to dislike you. They scold and chase you away everywhere.\n  Shot 1: Slow motion medium shot of three black crows diving down together from a tall branch toward the ground.\n  Shot 2: Side tracking shot of multiple crows swooping through the air past a wooden fence in unison.\n\nScene 5  (20 words)\n  Voice: Their brain stores complex social memories like humans. Nature is full of surprisingly smart minds. Choose your feathered friends wisely.\n  Shot 1: Macro close-up of the crow landing smoothly on a green branch and folding its dark wings neatly.\n  Shot 2: Static wide shot of the crow looking around peacefully in the golden afternoon sunlight.\n\nTotal narration: 114 words (about 38 seconds of speech)\n[flow] Generating will use 10 credits\n[flow] settings now: Video · 720p · 8s crop_9_16 x1\n[flow] scene 1 submitted (finished clips before: 63), waiting...\n[flow] opened clip page: ec9f4866-abf5-4693-8228-09c74e49643e\n[flow] video source: https://rr5---sn-qxaelnld.googlevideo.com/videoplayback?expire=1796060\n[flow] in-page read failed: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:370:30), <anonymous>:2:21)\n[flow] scene 1 saved -> C:\\DND shatil docs\\automated reel generator mozilla\\runs\\2026-11-30_-topic-the-crow-that-remembers-your-face\\clips\\scene_1.mp4\n[flow] Generating will use 10 credits\n[flow] settings now: Video · 720p · 8s crop_9_16 x1\n[flow] scene 2 submitted (finished clips before: 63), waiting...\n[flow] opened clip page: dfcbfbdb-8cc8-4919-b505-a32d46dcf1fe\n[flow] video source: https://rr1---sn-qxaelnes.googlevideo.com/videoplayback?expire=1796060\n[flow] in-page read failed: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:370:30), <anonymous>:2:21)\n[flow] scene 2 saved -> C:\\DND shatil docs\\automated reel generator mozilla\\runs\\2026-11-30_-topic-the-crow-that-remembers-your-face\\clips\\scene_2.mp4\n[flow] Generating will use 10 credits\n[flow] settings now: Video · 720p · 8s crop_9_16 x1\n[flow] scene 3 submitted (finished clips before: 63), waiting...\n[flow] opened clip page: 8b6d83a3-bd8e-4764-82f8-cba30729bf53\n[flow] video source: https://rr1---sn-u1qxac-ca.googlevideo.com/videoplayback?expire=179606\n[flow] in-page read failed: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:370:30), <anonymous>:2:21)\n[flow] scene 3 saved -> C:\\DND shatil docs\\automated reel generator mozilla\\runs\\2026-11-30_-topic-the-crow-that-remembers-your-face\\clips\\scene_3.mp4\n[flow] Generating will use 10 credits\n[flow] settings now: Video · 720p · 8s crop_9_16 x1\n[flow] scene 4 submitted (finished clips before: 63), waiting...\n[flow] opened clip page: be409669-9102-42eb-b7d7-c35cd98afcd0\n[flow] video source: https://rr4---sn-qxaelnl6.googlevideo.com/videoplayback?expire=1796060\n[flow] in-page read failed: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:370:30), <anonymous>:2:21)\n[flow] scene 4 saved -> C:\\DND shatil docs\\automated reel generator mozilla\\runs\\2026-11-30_-topic-the-crow-that-remembers-your-face\\clips\\scene_4.mp4\n[flow] Generating will use 10 credits\n[flow] settings now: Video · 720p · 8s crop_9_16 x1\n[flow] scene 5 submitted (finished clips before: 63), waiting...\n[flow] opened clip page: 7a59cdd0-deaa-4225-b6f9-6de67648dd2f\n[flow] video source: https://rr1---sn-qxa7sn7r.googlevideo.com/videoplayback?expire=1796060\n[flow] in-page read failed: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:370:30), <anonymous>:2:21)\n[flow] scene 5 saved -> C:\\DND shatil docs\\automated reel generator mozilla\\runs\\2026-11-30_-topic-the-crow-that-remembers-your-face\\clips\\scene_5.mp4\n[voice] scene 1: generating\n[voice] voice_1.mp3: attempt 1/4 failed (No audio was received. Please verify that your parameters are correct.)\n[voice] scene 2: generating\n[voice] voice_2.mp3: attempt 1/4 failed (No audio was received. Please verify that your parameters are correct.)\n[voice] voice_2.mp3: attempt 2/4 failed (No audio was received. Please verify that your parameters are correct.)\n[voice] scene 3: generating\n[voice] scene 4: generating\n[voice] voice_4.mp3: attempt 1/4 failed (No audio was received. Please verify that your parameters are correct.)\n[voice] scene 5: generating\n[voice] 5 voice clips ready\n[assemble] scene 1: clip 7.93s, voice 8.11s\n[assemble] scene 2: clip 7.93s, voice 9.00s\n[assemble] scene 3: clip 7.93s, voice 8.47s\n[assemble] scene 4: clip 7.93s, voice 7.63s\n[assemble] scene 5: clip 7.93s, voice 8.74s\n[assemble] merged 5 scenes, total about 35.2s\nDONE -> C:\\DND shatil docs\\automated reel generator mozilla\\output\\2026-11-30_-topic-the-crow-that-remembers-your-face.mp4\n[gemini] gemini-3.8-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.6-flash...\n[gemini] gemini-3.6-flash busy, retrying in 8s (1/4)...\n[gemini] gemini-3.6-flash: daily quota used up.\n[gemini] switching to fallback model gemini-3.5-flash-lite...\n[gemini] answered by fallback model: gemini-3.5-flash-lite\n[thumbnail] frame at 21.5s, headline: 'CROWS REMEMBER YOUR FACE'\nTHUMBNAIL -> C:\\DND shatil docs\\automated reel generator mozilla\\output\\2026-11-30_-topic-the-crow-that-remembers-your-face_thumbnail.jpg\nPS C:\\DND shatil docs\\automated reel generator mozilla>";
+const term=t=>`<div class="tbox"><div class="tbar">Windows PowerShell</div><pre>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></div>`;
+const stats=a=>`<div class="stats">${a.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
+const PROJECTS=[
+ {t:'Facebook page automation',k:'n8n · AI · $0 budget',d:'A football news page that finds trending stories, writes the post with AI, builds a branded image and publishes to Facebook with no paid tools.',tags:['n8n','Gemini','Buffer'],th:['n8n','Facebook · Gemini · Buffer'],
+  lbl:'Project · AI automation',m:'Zero Cost Facebook Content Generate to Post on Page Automation System',
+  b:()=>`<p>A fully automated football news page: it finds trending stories, writes the post with AI, builds a branded image, logs everything to a sheet and publishes to Facebook, with no paid tools.</p>
+<h4>Workflow 1 · Content generation</h4>${flow([['',[['Schedule trigger','Cron, 5 runs a day (Dhaka)'],['8 Google News RSS','Clubs, stars, league results'],['Merge','Combines 8 feeds'],['Score &amp; pick','Popularity, recency, dedupe'],['Gemini AI agent','Writes JSON: headline, post, image text'],['Parse AI output','Safe JSON parse and post ID'],['Wikipedia image','Finds player or club photo'],['If image found?','Crop calc, else rotate fallback'],['Download image','Or fallback from Drive'],['Resize and brand','1080 px, navy band, yellow line'],['Drive upload + share','Public link for the image'],['Google Sheet','Row saved, status pending']]]])}
+<h4>Workflow 2 · Publishing</h4>${flow([['',[['Schedule trigger','5 publish slots a day'],['Get pending rows','Sheet filter: status = pending'],['Limit + loop','One post at a time'],['Prepare post','Caption, hashtags, image URL'],['Buffer API to Facebook','GraphQL addToQueue, free plan'],['Update sheet','Status posted or failed']]]])}
+<h4>In short</h4>${kv([['1 · Content generation','Finds trending stories, writes the post, builds the image and logs a row to Google Sheets.'],['2 · Publishing','Posts pending rows via Buffer and writes back posted or failed.']])}
+<h4>Key features</h4>${kv([['Free by design','Gemini free tier, Google News RSS, Wikipedia images, Drive, Sheets and the Buffer free plan. $0 monthly spend.'],['Trending-story engine','Weighted scoring of clubs, players and match-result keywords, recency and cross-feed buzz. One story per club per day.'],['AI with guardrails','Gemini writes from the headline and snippet only. JSON output is parsed safely, so bad output never breaks a run.'],['Branded image pipeline','Real Wikipedia photo, auto-crop, navy band, yellow accent and punchy headline, with rotating fallback images.'],['Human-in-the-loop sheet','Every post is logged to Google Sheets with image preview and status for review and tracking.'],['Hands-free publishing','The second workflow posts pending rows and records the result.']])}
+<h4>Tech stack</h4>${chips(['n8n','Google Gemini','Google News RSS','Wikipedia API','Google Drive','Google Sheets','Buffer API','JavaScript','GraphQL'])}
+<h4>Outcome</h4><p>Up to 5 posts generated and 5 published per day on autopilot, at zero monthly cost, with duplicate protection and a full audit trail in Google Sheets.</p>`},
+ {t:'LinkedIn post automation',k:'n8n · Agentic AI · $0 budget',d:'Generates four LinkedIn posts with images every morning, stores them as drafts and publishes them through the day, with Telegram updates.',tags:['n8n','Gemini','FLUX.1'],th:['n8n','LinkedIn · Gemini · FLUX.1'],
+  lbl:'Project · AI agentic automation',m:'Zero Cost LinkedIn Generate to Post Automation System',
+  b:()=>`<p>A zero-cost, n8n-based system that generates four LinkedIn posts with images every morning, stores them as drafts in a Google Sheet, and publishes them through the day on a schedule, with Telegram updates at each stage.</p>
+<h4>The problem</h4><p>Posting consistently on LinkedIn takes time, and a naive "ask an AI to write a post" approach repeats itself, has no memory, and can't publish safely. I wanted a workflow that behaves like a small content system: it remembers what it already wrote, learns from what performed, separates generation from publishing, and tells me what it did.</p>
+<h4>Workflow diagram</h4>${flow([['1 · Generator, every day 9 AM',[['Schedule','Daily 9 AM'],['Read board','Google Sheet'],['Build history','Last 40 + top 3'],['LLM chain','Gemini + JSON parser'],['Split posts','1 item per post'],['FLUX image','Cloudflare Workers AI'],['Drive upload','Shared image link'],['Save draft','Sheet + Telegram']]],['Google Sheet: content board + memory (draft, processing, posted)',[]],['2 · Publisher, 10:00 16:00 18:00 20:00',[['Schedule','4 slots a day'],['Read board','Google Sheet'],['Pick oldest','Not posted yet'],['Lock row','Status: processing'],['Route','Image or text?'],['Download','Image from Drive'],['LinkedIn post','With image or text only'],['Mark posted','Sheet + Telegram']]],['3 · Weekly report, Monday 10 AM',[['Schedule','Monday 10 AM'],['Read board','Google Sheet'],['Build report','Posts + best 3'],['Telegram','Weekly summary']]]])}
+<h4>Three workflows, one Google Sheet</h4><p>The sheet acts as the content board and the system's memory.</p>
+${kv([['1 · Generator, daily 9 AM','Reads the board, builds history (last 40 topics and hooks plus the top 3 posts by impressions), then a Gemini LLM chain returns 4 posts as validated JSON. Each post gets a unique ID and an image from Cloudflare Workers AI (FLUX.1 schnell) stored in Google Drive, and is saved as a draft with a Telegram message.'],['2 · Publisher, 10:00 16:00 18:00 20:00','Picks the oldest unposted row, locks it by setting status to processing, routes to an image or text-only post, publishes to LinkedIn, marks the row posted with timestamp and URL, and confirms on Telegram.'],['3 · Weekly report, Monday 10 AM','Summarises drafts and posts for the week, lists the best posts by impressions, and reminds me to paste in analytics numbers that feed the next run.']])}
+<h4>Design decisions</h4>${kv([['Generation is not publishing','Posts land in a sheet first, so I can read, edit or delete a draft before its slot.'],['Memory in a spreadsheet','No vector DB needed. Recent topics are fed back into the prompt to enforce topic rotation.'],['Row locking','The processing status is a simple idempotency guard against duplicate posts.'],['Structured output','A JSON schema parser means downstream nodes never parse free text.'],['Graceful image failure','If image generation fails, the row is saved without an image and publishes as a text post.'],['Observability','Telegram messages at draft-ready, posted and weekly-report stages make the system easy to monitor.']])}
+<h4>Honest limitations</h4>${ul(['Engagement numbers are entered manually, because the LinkedIn API does not expose them to this workflow.','LLM output is a draft, not verified truth. The prompt forbids invented metrics and facts, but review still matters.','One row is published per scheduled run, so throughput is capped by the schedule.'])}
+<h4>What's next</h4>${ul(['An approval step (Telegram buttons) before publishing.','Automatic analytics ingestion into the board.','Reusing the same engine for other platforms.'])}
+<h4>Tech stack</h4>${chips(['n8n','Gemini LLM','Structured JSON output','Cloudflare Workers AI (FLUX.1 schnell)','Google Sheets','Google Drive','LinkedIn API','Telegram'])}`},
+ {t:'Bengali horror reel automation',k:'Python · FFmpeg · Media pipeline',d:'Turns a one-line idea into a narrated, subtitled 9:16 Bengali horror episode of up to 3 minutes, using only free tools.',tags:['Python','FFmpeg','Gemini'],img:'images/horror-scene4.jpg',
+  lbl:'Case study · AI automation · Media pipeline',m:'Bengali Horror Reel Automation',
+  b:()=>`<p>A Python pipeline that turns a one-line idea into a finished, narrated, subtitled vertical horror episode of up to 3 minutes, using only free tools. One command produces a 9:16 reel with a story that continues across episodes.</p>
+${stats([['1','command, idea to finished reel'],['136 s','Episode 6 final length (limit 180 s)'],['12','scenes, default structure'],['$0','runs on free tiers']])}
+<h4>Workflow</h4>${flow([['',[['Idea / series.json','+ past recaps'],['Story engine','Plan, 12 beats',1],['Gemini API','Or manual chatbot JSON'],['Bangladeshi normalizer','bd_text',1],['Images, 1 per scene','Retry + stand-ins',1],['Voice (TTS)','edge-tts / ElevenLabs',1],['Length check','Shorten or speed up',1],['FFmpeg assembly','Ken Burns, fog, subtitles',1],['Music bed','Looped + ducked',1],['Final reel .mp4','9:16, up to 3 min']]]],'Highlighted steps have custom engineering. Finished steps are cached, so a failure is fixed by re-running the same command.')}
+<h4>The problem</h4>${ul(['Generic AI stories feel like random scary moments with no structure.','Text-to-speech mispronounces Bengali and often drifts into West Bengal vocabulary (জল, স্নান) instead of Bangladeshi Bengali (পানি, গোসল).','Free image and voice services fail often (HTTP 402, 429, 5xx), which breaks long batch jobs.','Platforms cap reel length, so narration must fit a fixed time budget.','Google Flow clips each carry their own random music, which makes a reel sound inconsistent.'])}
+<h4>Key engineering decisions</h4>${kv([['Story structure, not random scares','The prompt first creates a plan (hero, one mystery, a secret truth, a recurring motif), then assigns each scene a beat: Hook, Twist, Climax, Cliffhanger. Episodes continue from saved recaps.'],['Bangladeshi Bengali normalizer','Regex rules with Bengali-aware boundaries convert West Bengal terms and spellings (জল→পানি, হল→হলো). A pronounce.txt file fixes TTS mispronunciations without changing the subtitles.'],['Natural-sounding voice','Short sentences are grouped for intonation. Pitch, rate and volume shift with tension, and the closing line is slower and quieter. A 4-step fallback prevents failed syntheses.'],['Resilient image generation','Rotating models and seeds, multi-round retries with growing waits, and stand-in images so a video always finishes. Manual mode accepts Flow, ImageFX or Whisk images.'],['Auto time budget','If narration exceeds the limit, Gemini shortens the script. Otherwise the voice is sped up by at most 15%.'],['Cinematic FFmpeg look','Ken Burns motion, handheld shake, push-in on the last line, lightning flashes, procedural fog, grain, vignette and flicker, all rendered in a single script.'],['Animated Bengali subtitles','Generated as ASS with karaoke-style word highlighting. The closing line of each scene appears larger and in red.'],['One music bed','Flow per-clip music is muted, then one seamless crossfaded loop is mixed in with sidechain ducking under the narrator.']])}
+<p>Finished steps are cached, so any failure can be fixed by re-running the same command.</p>
+<h4>Real run: Episode 6</h4>${media([`<figure><video controls playsinline preload="metadata" poster="images/horror-clip-poster.jpg" src="images/horror-clip.mp4"></video><figcaption>10-second clip from Episode 6: Ken Burns, grain, fog, subtitles, narration</figcaption></figure>`,fig('images/horror-scene4.jpg','Generated still for scene 4, made from the scene image prompt')])}<p>The only input was one sentence about a man who picks up a cigarette packet on a village road at night, with one more cigarette inside every morning. The pipeline returned 12 scenes (228 words, about 109 s of speech). After voice generation the total was 136 s, inside the 180 s limit, so no shortening or speed-up was needed.</p>
+<h4>Terminal output</h4><p>Real PowerShell output of the Episode 6 run: story, voice length check, 12 scenes rendered, music mixed. Shortened for display.</p>${term(TERM_HORROR)}
+<h4>Tech stack</h4>${chips(['Python 3','Windows PowerShell','Google Gemini','Pollinations / Google Flow','edge-tts (bn-BD)','ElevenLabs (optional)','FFmpeg / FFprobe','ASS subtitles','requests','python-dotenv'])}
+<p><a class="lk" href="https://drive.google.com/file/d/1AajhCe0u49K0ES9huKaSRn8aPz1TK8Rz/view?usp=sharing" target="_blank" rel="noopener">Watch full Episode 6 <i data-i="ne"></i></a></p>`},
+ {t:"Nature's hidden superpowers bot",k:'Python · Playwright · Veo',d:'Turns one animal topic into a narrated, subtitled 9:16 wildlife reel and thumbnail, generated with Google Flow (Veo) on free tiers.',tags:['Python','Playwright','Veo 3.1'],img:'images/nature-thumbnail.jpg',
+  lbl:'Case study · AI automation · Media pipeline',m:"Nature's Hidden Superpowers Reel Bot",
+  b:()=>`<p>A Python pipeline that turns one animal topic into a finished, narrated, subtitled 9:16 wildlife reel and thumbnail, generated with Google Flow (Veo) on free tiers. A topic goes in; a fact-checked mini-story of about 35 seconds comes out, plus a thumbnail delivered to my phone.</p>
+${stats([['1','command, topic to finished reel'],['~35 s','5 clips of 7 s'],['$0','runs on free tiers'],['10','species with accuracy notes']])}
+<h4>Workflow</h4>${flow([['',[['Topic','CLI or topics.txt queue'],['main.py','Orchestrator + resume'],['Storyboard (Gemini)','Validate, retry, fallback',1],['storyboard.json','Saved, never re-paid'],['Clips (Playwright)','Flow, Veo 3.1 Lite, 9:16',1],['Voice (edge-tts)','Pacing + pitch per scene',1],['FFmpeg assembly','Mix, concat, subtitles',1],['Final reel .mp4','720×1280, about 35 s'],['Thumbnail + Telegram','Best frame + AI headline',1]]]],'Highlighted steps have custom engineering. Finished work is cached, so a failure is fixed by re-running the same command.')}
+<h4>The problem</h4>${ul(['Manual production takes hours per reel, so daily posting is not sustainable.','Google Flow has no public API, and free credits are limited (about 5 clips per day), so a failed run is expensive.','LLM scripts drift: wrong length, exaggerated science, or shots that make AI video models morph and glitch.','Each Flow clip has its own ambient audio and fixed length, so narration and clips rarely fit together.','Free APIs overload or hit daily quotas, which breaks unattended runs.'])}
+<h4>Key engineering decisions</h4>${kv([['Director-style story prompt','Gemini gets a fixed arc (hook, animal, danger, superpower, takeaway), a word budget per clip, simple-language rules and per-animal accuracy notes.'],['Validation loop','A checker rejects wrong scene counts, off-budget narration, banned camera moves and clips with several hard actions. The exact problem is fed back and Gemini retries up to 4 times.'],['Fact safety','Rules like "scientists think" for unproven claims, no invented numbers and no "invincible" language. Tardigrades, mantis shrimp and electric eels each carry correct science notes.'],['Realism rules for AI video','1 to 3 shots per clip by action difficulty, simple camera moves only, a shared style bible for a consistent look, and invisible powers shown as visible effects.'],['Resilient Gemini layer','Back-off on 429 and 503, instant switch to a fallback model when the daily quota is gone, and fast failure on real errors such as a wrong key.'],['Google Flow automation','Persistent logged-in browser profile, language-independent selectors, a safety stop unless Video mode is confirmed, network sniffing of the video file, and diagnostic screenshots.'],['Credit protection','Saved storyboards, skip-existing clips, a free story-only preview, mock clips, and a hard cap against exceeding the daily free credits.'],['Documentary voice','Free neural TTS with a fingerprint cache and retries. Speed and pitch vary by scene: slow hook, faster climax, weighty final line.'],['Speech-safe FFmpeg assembly','Crop-to-fill 720×1280, trim to 7 s, ambient audio ducked under narration, narration sped up at most 1.3× or the last frame frozen, never cut. ASS subtitles are timed by word weight.'],['Auto thumbnail','Samples frames and scores sharpness, colour and exposure, then overlays a true-to-story AI headline inside the Instagram safe zone. A thumbnail failure never breaks the reel.']])}
+<h4>Real output</h4>${media([fig('images/nature-thumbnail.jpg','Auto thumbnail (cockroach topic): best-scored frame plus an AI headline'),fig('images/nature-reel-frame.jpg','Frame from the published reel on YouTube Shorts')])}<h4>Real run</h4><p>One unedited run on Windows for "The Crow That Remembers Your Face" produced a 35.2 s reel and thumbnail with no manual intervention. Both primary Gemini models were busy or out of quota and the bot stepped down to a fallback model every time. The checker flagged a banned camera word, and the bot warned and carried on instead of crashing. Reading the video in the page failed, and it still saved all 5 clips from the sniffed URL. Voice synthesis failed three times and was retried automatically.</p>
+<h4>Terminal output</h4><p>Complete, unedited PowerShell output of the crow run on Windows, with a multi-line brief (topic, hook, keywords, title, final hook). Scroll inside the box to read it all.</p>${term(TERM_NATURE)}
+<h4>Tech stack</h4>${chips(['Python 3','Windows PowerShell','Gemini API','Playwright','Google Flow (Veo 3.1 Lite)','edge-tts','FFmpeg / FFprobe','ASS subtitles','Pillow','Telegram Bot API'])}
+<p><a class="lk" href="https://www.youtube.com/shorts/XsSYvqAmLpY" target="_blank" rel="noopener">Sample Short on YouTube <i data-i="ne"></i></a></p>`}];
+$('#pjGrid').innerHTML=PROJECTS.map((p,i)=>`<button class="pj-card" data-p="${i}"><span class="pth${p.th?' tx':''}">${p.th?`<b>${p.th[0]}</b><small>${p.th[1]}</small>`:`<img src="${p.img}" alt="" loading="lazy">`}</span><span class="pn">${pad(i+1)}</span><span class="kind">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><span class="tags">${p.tags.map(x=>`<i>${x}</i>`).join('')}</span><span class="go">READ CASE STUDY <i data-i="arr"></i></span></button>`).join('');
+
 icons(document);
 
 /* dialog */
 const dlg=$('#dlg');
 $('#track').addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c)return;const h=HIGHLIGHTS[c.dataset.h];
+  $('#d-lbl').textContent=h.lbl;$('#d-body').innerHTML=`<h2 id="d-title">${h.t}</h2><p class="m">${h.m}</p>${h.b()}`;icons($('#d-body'));
+  dlg.showModal();$('#d-body').parentElement.scrollTop=0});
+$('#pjGrid').addEventListener('click',e=>{const c=e.target.closest('.pj-card');if(!c)return;const h=PROJECTS[c.dataset.p];
   $('#d-lbl').textContent=h.lbl;$('#d-body').innerHTML=`<h2 id="d-title">${h.t}</h2><p class="m">${h.m}</p>${h.b()}`;icons($('#d-body'));
   dlg.showModal();$('#d-body').parentElement.scrollTop=0});
 $('#d-x').onclick=()=>dlg.close();
@@ -626,7 +762,7 @@ const top_=$('#top'),menu=$('#menu');
 menu.onclick=()=>{const o=top_.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
 $('#nav').addEventListener('click',()=>{top_.classList.remove('open');menu.setAttribute('aria-expanded',false)});
 const links=[...document.querySelectorAll('#nav a')];
-const spyMap={home:'home',about:'about',work:'work',skills:'work',highlights:'highlights',journey:'highlights',letters:'highlights',contact:'contact'};
+const spyMap={home:'home',about:'about',work:'work',skills:'work',projects:'projects',highlights:'highlights',journey:'highlights',letters:'highlights',contact:'contact'};
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=spyMap[e.target.id];
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section').forEach(s=>spy.observe(s));
