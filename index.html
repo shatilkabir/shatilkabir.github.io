@@ -688,7 +688,7 @@ const TERM_NATURE="PS C:\\DND shatil docs\\automated reel generator mozilla> $to
 const term=t=>`<div class="tbox"><div class="tbar">Windows PowerShell</div><pre>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></div>`;
 const stats=a=>`<div class="stats">${a.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
 const PROJECTS=[
- {t:'Facebook page automation',k:'n8n · AI · $0 budget',d:'A football news page that finds trending stories, writes the post with AI, builds a branded image and publishes to Facebook with no paid tools.',tags:['n8n','Gemini','Buffer'],th:['n8n','Facebook · Gemini · Buffer'],
+ {t:'Facebook page automation',k:'n8n · AI · $0 budget',d:'A football news page that finds trending stories, writes the post with AI, builds a branded image and publishes to Facebook with no paid tools.',tags:['n8n','Gemini','Buffer'],link:['https://www.facebook.com/FootballTrollLegends/','Visit the Facebook page'],th:['n8n','Facebook · Gemini · Buffer'],
   lbl:'Project · AI automation',m:'Zero Cost Facebook Content Generate to Post on Page Automation System',
   b:()=>`<p>A fully automated football news page: it finds trending stories, writes the post with AI, builds a branded image, logs everything to a sheet and publishes to Facebook, with no paid tools.</p>
 <h4>Workflow 1 · Content generation</h4>${flow([['',[['Schedule trigger','Cron, 5 runs a day (Dhaka)'],['8 Google News RSS','Clubs, stars, league results'],['Merge','Combines 8 feeds'],['Score &amp; pick','Popularity, recency, dedupe'],['Gemini AI agent','Writes JSON: headline, post, image text'],['Parse AI output','Safe JSON parse and post ID'],['Wikipedia image','Finds player or club photo'],['If image found?','Crop calc, else rotate fallback'],['Download image','Or fallback from Drive'],['Resize and brand','1080 px, navy band, yellow line'],['Drive upload + share','Public link for the image'],['Google Sheet','Row saved, status pending']]]])}
@@ -697,7 +697,7 @@ const PROJECTS=[
 <h4>Key features</h4>${kv([['Free by design','Gemini free tier, Google News RSS, Wikipedia images, Drive, Sheets and the Buffer free plan. $0 monthly spend.'],['Trending-story engine','Weighted scoring of clubs, players and match-result keywords, recency and cross-feed buzz. One story per club per day.'],['AI with guardrails','Gemini writes from the headline and snippet only. JSON output is parsed safely, so bad output never breaks a run.'],['Branded image pipeline','Real Wikipedia photo, auto-crop, navy band, yellow accent and punchy headline, with rotating fallback images.'],['Human-in-the-loop sheet','Every post is logged to Google Sheets with image preview and status for review and tracking.'],['Hands-free publishing','The second workflow posts pending rows and records the result.']])}
 <h4>Tech stack</h4>${chips(['n8n','Google Gemini','Google News RSS','Wikipedia API','Google Drive','Google Sheets','Buffer API','JavaScript','GraphQL'])}
 <h4>Outcome</h4><p>Up to 5 posts generated and 5 published per day on autopilot, at zero monthly cost, with duplicate protection and a full audit trail in Google Sheets.</p>`},
- {t:'LinkedIn post automation',k:'n8n · Agentic AI · $0 budget',d:'Generates four LinkedIn posts with images every morning, stores them as drafts and publishes them through the day, with Telegram updates.',tags:['n8n','Gemini','FLUX.1'],th:['n8n','LinkedIn · Gemini · FLUX.1'],
+ {t:'LinkedIn post automation',k:'n8n · Agentic AI · $0 budget',d:'Generates four LinkedIn posts with images every morning, stores them as drafts and publishes them through the day, with Telegram updates.',tags:['n8n','Gemini','FLUX.1'],link:['https://www.linkedin.com/in/shatil-kabir-67b39b326/','Visit my LinkedIn'],th:['n8n','LinkedIn · Gemini · FLUX.1'],
   lbl:'Project · AI agentic automation',m:'Zero Cost LinkedIn Generate to Post Automation System',
   b:()=>`<p>A zero-cost, n8n-based system that generates four LinkedIn posts with images every morning, stores them as drafts in a Google Sheet, and publishes them through the day on a schedule, with Telegram updates at each stage.</p>
 <h4>The problem</h4><p>Posting consistently on LinkedIn takes time, and a naive "ask an AI to write a post" approach repeats itself, has no memory, and can't publish safely. I wanted a workflow that behaves like a small content system: it remembers what it already wrote, learns from what performed, separates generation from publishing, and tells me what it did.</p>
@@ -741,7 +741,7 @@ $('#track').addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c)r
   $('#d-lbl').textContent=h.lbl;$('#d-body').innerHTML=`<h2 id="d-title">${h.t}</h2><p class="m">${h.m}</p>${h.b()}`;icons($('#d-body'));
   dlg.showModal();$('#d-body').parentElement.scrollTop=0});
 $('#pjGrid').addEventListener('click',e=>{const c=e.target.closest('.pj-card');if(!c)return;const h=PROJECTS[c.dataset.p];
-  $('#d-lbl').textContent=h.lbl;$('#d-body').innerHTML=`<h2 id="d-title">${h.t}</h2><p class="m">${h.m}</p>${h.b()}`;icons($('#d-body'));
+  $('#d-lbl').textContent=h.lbl;$('#d-body').innerHTML=`<h2 id="d-title">${h.t}</h2><p class="m">${h.m}</p>${h.link?L(h.link[0],h.link[1]):''}${h.b()}`;icons($('#d-body'));
   dlg.showModal();$('#d-body').parentElement.scrollTop=0});
 $('#d-x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
