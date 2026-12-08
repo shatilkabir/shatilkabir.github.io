@@ -372,6 +372,15 @@ dialog::backdrop{background:rgba(13,13,13,.72)}
 .scroll{width:52px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.pc,.card,.lt{transition:none}.pc:hover{transform:none}}
+
+.d-body .media img,.shot img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:10000;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 56px 24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;background:#fff;border:1px solid #444;cursor:zoom-out}
+.lb .lbc{color:#eee;font:12px/1.5 'JetBrains Mono',ui-monospace,monospace;margin-top:14px;max-width:900px;text-align:center}
+.lb button{position:absolute;background:#ff5a1f;color:#fff;border:0;font:700 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;cursor:pointer;padding:12px 16px}
+.lb .lbx{top:16px;right:16px}.lb .lbp{left:16px;top:50%}.lb .lbn{right:16px;top:50%}
+@media(max-width:640px){.lb{padding:56px 12px 16px}.lb .lbp,.lb .lbn{top:auto;bottom:16px}}
 </style>
 </head>
 <body>
@@ -739,7 +748,7 @@ ${stats([['5','input types: PDF, JPG, PNG, TIFF, XLSX/CSV'],['100 MB','max file 
 <h4>The problem</h4>${ul(['Invoices arrive in every shape: clean digital PDFs, blurry scans, phone photos and Excel exports.','AI extraction is fast but can be wrong, and one wrong total can slip into accounts unnoticed.','The same invoice often exists in two places, for example a PDF and a supplier spreadsheet, and the copies can disagree.','Finding an old invoice by an item name or a supplier means opening files one by one.'])}
 <h4>Workflow</h4>${flow([['',[['Upload','Drop files, batch of many'],['Parse','Digital read or OCR for scans and photos',1],['Extract','Number, date, supplier, customer, totals, line items',1],['Validate','Subtotal + tax must equal total',1],['Auto-approve','Clean invoices complete'],['Needs review','Flagged invoices wait for a person',1],['Correct + approve','Reviewer edits and signs off'],['Search + cross-check','Find and compare any documents']]]],'Highlighted steps have custom engineering. Failed files can be retried one by one or all at once.')}
 <h4>Screens</h4>${media([fig('images/docintel-1.jpg','Batch upload with live status: 9 documents, 6 completed, 2 need review, 1 failed'),fig('images/docintel-2.jpg','A scanned invoice read by OCR, with a confidence score on every field'),fig('images/docintel-3.jpg','Validation flag: subtotal + tax does not match the total (TOTAL_MISMATCH)'),fig('images/docintel-4.jpg','Reviewer corrects the total and approves; the invoice becomes v3 approved')])}
-${media([fig('images/docintel-5.jpg','Audit history: uploaded, parsed, needs review, corrected, approved'),fig('images/docintel-6.jpg','Hybrid search across text, summaries and invoice details with filters'),fig('images/docintel-7.jpg','Cross-check a PDF against another PDF or a spreadsheet'),fig('images/docintel-8.jpg','Cross-check page, ready to compare two processed documents'),fig('images/docintel-9.jpg','Clean start: the Documents page with the upload area and status counters'),fig('images/docintel-10.jpg','Search page with hybrid mode and invoice filters')])}
+${media([fig('images/docintel-5.jpg','Audit history: uploaded, parsed, needs review, corrected, approved'),fig('images/docintel-6.jpg','Hybrid search across text, summaries and invoice details with filters'),fig('images/docintel-7.jpg','Cross-check a PDF against another PDF or a spreadsheet')])}
 <h4>Key features</h4>${kv([['Any format in','PDF, JPG, PNG, TIFF, XLSX, XLS and CSV, up to 100 MB each. Scans and photos go through OCR, digital files are read directly, and the read time is shown for each file.'],['Field-level confidence','Every extracted field carries a confidence score, so a shaky value such as a 90% currency stands out from 100% ones.'],['Automatic validation','The system checks that subtotal plus tax equals the total. A mismatch raises a TOTAL_MISMATCH flag showing the expected and the found value, and highlights the exact field.'],['Human-in-the-loop review','Flagged invoices show as Needs review. A reviewer edits fields and line items, saves corrections or approves. Each save creates a new version of the invoice.'],['Complete audit history','Every step is logged with a timestamp: uploaded, processing started, parsed, needs review, corrected (with the field changed) and approved (with the reviewer).'],['Hybrid search','Search by exact words, by meaning (semantic) or both. Results show which method matched, highlight the hit and filter by supplier, customer, invoice number, currency, date, total, status and review state.'],['Cross-check','Compare two documents, a PDF with a PDF or a PDF with a spreadsheet. Invoices are matched by invoice number and differences are shown field by field, for example a total of 906.70 against 956.70.'],['Failure handling','Corrupted or unsupported files are marked Failed with the reason and can be retried individually or in one click.']])}
 <h4>Real run: the wrong total</h4><p>The test file 04_wrong_total.pdf holds invoice DEMO-1004 where the printed total (18,374.58) does not equal subtotal 15,228.82 plus tax 3,045.76 (18,274.58). The system flagged it, the reviewer corrected the total and approved it, and the history tab recorded each step. In the cross-check test, 08_crosscheck_A.pdf and 09_crosscheck_B.xlsx matched on DEMO-4001 and showed a single difference on DEMO-4002.</p>
 <h4>Honest limitations</h4>${ul(['Still under construction, so features and screens may change.','AI-extracted values can be wrong, and the interface says so. Flagged fields should always be checked against the original document.','Current demo data is synthetic (DEMO-xxxx invoices).'])}
@@ -784,6 +793,15 @@ document.querySelectorAll('main section').forEach(s=>spy.observe(s));
 $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   const body=`${f.msg.value}\n\n${f.name.value}\n${f.email.value}`;
   location.href=`mailto:sk110105003@gmail.com?subject=${encodeURIComponent('Message from '+f.name.value)}&body=${encodeURIComponent(body)}`});
+
+(function(){const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Enlarged image');lb.innerHTML='<button class="lbx" aria-label="Close">CLOSE ✕</button><button class="lbp" aria-label="Previous">‹ PREV</button><button class="lbn" aria-label="Next">NEXT ›</button><img alt=""><div class="lbc"></div>';document.body.appendChild(lb);
+const im=lb.querySelector('img'),cp=lb.querySelector('.lbc');let list=[],i=0;
+function show(){const a=list[i];im.src=a.currentSrc||a.src;im.alt=a.alt;cp.textContent=(list.length>1?(i+1)+' / '+list.length+' · ':'')+a.alt;lb.querySelector('.lbp').style.display=lb.querySelector('.lbn').style.display=list.length>1?'':'none'}
+function open(el){const dl=document.getElementById('dlg');(dl&&dl.open?dl:document.body).appendChild(lb);const root=el.closest('.media')||el.closest('.d-body')||document;list=[...root.querySelectorAll('img')];i=Math.max(0,list.indexOf(el));show();lb.classList.add('on')}
+function close(){lb.classList.remove('on')}
+document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.d-body .media, .shot')&&!lb.contains(t)){e.preventDefault();open(t)}});
+lb.addEventListener('click',e=>{if(e.target.closest('.lbp')){i=(i-1+list.length)%list.length;show()}else if(e.target.closest('.lbn')){i=(i+1)%list.length;show()}else close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='ArrowLeft'&&list.length>1){i=(i-1+list.length)%list.length;show()}else if(e.key==='ArrowRight'&&list.length>1){i=(i+1)%list.length;show()}},true)})();
 </script>
 </body>
 </html>
